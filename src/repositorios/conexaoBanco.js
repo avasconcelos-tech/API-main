@@ -41,6 +41,22 @@ class ConexaoBanco {
 
     this.db
       .prepare(
+        "INSERT OR IGNORE INTO usuarios (id, nome, email, senha_hash, cargo, perfil, ativo, tentativas_falhas, bloqueado_until) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      )
+      .run(
+        2,
+        "Analista Teste",
+        "analista@teste.com",
+        bcrypt.hashSync("senha123", 10),
+        "Analista",
+        "ANALISTA",
+        1,
+        0,
+        null,
+      );
+
+    this.db
+      .prepare(
         "INSERT OR IGNORE INTO fornecedores (id, nome, cnpj, contato, ativo) VALUES (?, ?, ?, ?, ?)",
       )
       .run(1, "Fornecedor Padrão", null, "Contato padrão", 1);

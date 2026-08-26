@@ -1,7 +1,7 @@
-import { checarAutenticacao } from '../utils/auth.js';
-import { apiFetch } from '../api/client.js';
-import { postEntradaEstoque } from '../api/services.js';
-import { formatarData } from '../utils/formatters.js';
+import { checarAutenticacao } from '../utilitários/auth.js';
+import { apiFetch } from '../js/api/client.js';
+import { postEntradaEstoque } from '../js/api/services.js';
+import { formatarData } from '../utilitários/formatters.js';
 
 checarAutenticacao();
 

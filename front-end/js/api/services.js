@@ -1,6 +1,6 @@
 import { apiFetch } from './client.js';
 import { API_BASE_URL } from './config.js';
-import { obterToken } from '../utils/auth.js';
+import { obterToken } from '../../utilitários/auth.js';
 
 // --- AUTENTICAÇÃO ---
 export function postLogin(email, senha) {
@@ -46,4 +46,8 @@ export function postEntradaEstoque(dados) {
         method: 'POST',
         body: JSON.stringify(dados)
     });
+}
+
+export function inativarProduto(produtoId) {
+    return apiFetch(`/produtos/${produtoId}`, { method: 'DELETE' });
 }

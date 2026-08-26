@@ -1,5 +1,5 @@
-import { postLogin } from '../api/services.js';
-import { salvarToken } from '../utils/auth.js';
+import { postLogin } from '../js/api/services.js';
+import { salvarToken } from '../utilitários/auth.js';
 
 const formLogin = document.getElementById('form-login');
 
@@ -15,7 +15,7 @@ formLogin.addEventListener('submit', async (e) => {
         btnSubmit.textContent = 'Carregando...';
 
         const data = await postLogin(email, senha);
-        salvarToken(data.token);
+        salvarToken(data.dados.token);
 
         // Redireciona para a tela inicial protegida
         window.location.href = '/dashboard.html';

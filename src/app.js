@@ -1,4 +1,5 @@
 const express = require('express');
+const path = require('path');
 const rotasAutenticacao = require('./rotas/rotasAutenticacao');
 const rotasUsuario = require('./rotas/rotasUsuario');
 const rotasProduto = require('./rotas/rotasProduto');
@@ -7,6 +8,7 @@ const rotasUpload = require('./rotas/rotasUpload');
 const rotasFornecedor = require('./rotas/rotasFornecedor');
 
 const app = express();
+app.use(express.static(path.join(__dirname, '../front-end')));
 app.use(express.json());
 
 app.use('/api/v1/auth', rotasAutenticacao);

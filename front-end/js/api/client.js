@@ -1,5 +1,5 @@
 import { API_BASE_URL } from './config.js';
-import { obterToken, removerToken } from '../utils/auth.js';
+import { obterToken, removerToken } from '../../utilitários/auth.js';
 
 export async function apiFetch(endpoint, options = {}) {
     const token = obterToken();

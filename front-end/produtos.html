@@ -51,7 +51,7 @@
         <div class="modal-card">
             <div class="modal-header">
                 <h3 id="modal-titulo">Novo Produto</h3>
-                <button id="btn-fechar-modal" class="btn-close">&times;</button>
+                <button id="btn-fechar-modal" class="btn-close" type="button" aria-label="Fechar cadastro">&times;</button>
             </div>
             
             <form id="form-produto">
@@ -83,12 +83,15 @@
                     <input type="number" id="estoque_minimo" min="0" required placeholder="5">
                 </div>
 
-                <button type="submit" style="margin-top: 10px;">Salvar Produto</button>
+                <div class="form-actions">
+                    <button id="btn-cancelar-produto" type="button" class="btn-cancel">Cancelar</button>
+                    <button type="submit">Salvar Produto</button>
+                </div>
             </form>
         </div>
     </div>
 
     <!-- Scripts da aplicação -->
-    <script type="module" src="./js/views/produtos.js"></script>
+    <script type="module" src="./views/produto.js"></script>
 </body>
 </html>

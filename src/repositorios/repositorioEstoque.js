@@ -4,10 +4,14 @@ const db = conexaoBanco.getDb();
 
 function listarMovimentacoes(produtoId = null) {
   const parametros = [];
-  let query = 'SELECT * FROM movimentacoes';
+  let query = `
+    SELECT movimentacoes.*, produtos.nome AS produto_nome,
+      movimentacoes.data_movimentacao AS criado_em
+    FROM movimentacoes
+    INNER JOIN produtos ON produtos.id = movimentacoes.produto_id`;
 
   if (produtoId !== null && produtoId !== undefined) {
-    query += ' WHERE produto_id = ?';
+    query += ' WHERE movimentacoes.produto_id = ?';
     parametros.push(Number(produtoId));
   }
 

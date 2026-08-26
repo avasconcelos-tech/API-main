@@ -25,6 +25,15 @@ test('listar usuários não expõe senha_hash na resposta', async () => {
   assert.equal(res.body.dados[0].senha_hash, undefined);
 });
 
+test('login aceita outro e-mail válido além do gerente', async () => {
+  const res = await request(app)
+    .post('/api/v1/auth/login')
+    .send({ email: 'analista@teste.com', senha: 'senha123' });
+
+  assert.equal(res.status, 200);
+  assert.ok(res.body.dados?.token);
+});
+
 test('login retorna token JWT e bloqueia após três tentativas falhas', async () => {
   const res1 = await request(app).post('/api/v1/auth/login').send({ email: 'gerente@teste.com', senha: 'errada' });
   const res2 = await request(app).post('/api/v1/auth/login').send({ email: 'gerente@teste.com', senha: 'errada' });
