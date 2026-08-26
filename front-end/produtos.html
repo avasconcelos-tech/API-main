@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>BikeCity - Produtos</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <h1>Catálogo de Produtos</h1>
+    <button id="btn-novo-produto">+ Cadastrar Produto</button>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Categoria</th>
+                <th>Custo</th>
+                <th>Estoque</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody id="tbody-produtos"></tbody>
+    </table>
+
+    <!-- Importante: usar type="module" -->
+    <script type="module" src="js/views/produtos.js"></script>
+</body>
+</html>
