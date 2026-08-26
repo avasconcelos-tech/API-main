@@ -44,7 +44,7 @@ function listarAlertas() {
   return repositorioEstoque.listarAlertas();
 }
 
-function registrarEntrada(produtoId, quantidade, fornecedorId, usuarioId, numeroNotaFiscal, itensRastreaveis = []) {
+function registrarEntrada(produtoId, quantidade, fornecedorId, usuarioId, numeroNotaFiscal, itensRastreaveis = [], body = {}) {
   const produto = repositorioProduto.buscarProdutoPorId(produtoId);
   
   if (!produto) {
@@ -54,7 +54,7 @@ function registrarEntrada(produtoId, quantidade, fornecedorId, usuarioId, numero
     };
   }
 
-  const erroRastreabilidade = validarRastreabilidade(produto.categoria, itensRastreaveis, { numero_serie: true, data_validade: true, lote: true });
+  const erroRastreabilidade = validarRastreabilidade(produto.categoria, itensRastreaveis, body);
   if (erroRastreabilidade) {
     return {
       statusCode: 400,

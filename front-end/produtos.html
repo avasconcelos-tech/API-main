@@ -2,28 +2,93 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>BikeCity - Produtos</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <title>BikeCity - Catálogo de Produtos</title>
+    <!-- Caminho relativo ajustado para carregar o CSS corretamente -->
+    <link rel="stylesheet" href="./ativos/css/style.css">
 </head>
 <body>
-    <h1>Catálogo de Produtos</h1>
-    <button id="btn-novo-produto">+ Cadastrar Produto</button>
+    <div class="wrapper">
+        <!-- Sidebar idêntica às telas de Dashboard e Estoque -->
+        <nav class="sidebar">
+            <h2>BikeCity</h2>
+            <ul>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="produtos.html" class="active">Produtos</a></li>
+                <li><a href="estoque.html">Estoque</a></li>
+            </ul>
+        </nav>
 
-    <table border="1">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nome</th>
-                <th>Categoria</th>
-                <th>Custo</th>
-                <th>Estoque</th>
-                <th>Ações</th>
-            </tr>
-        </thead>
-        <tbody id="tbody-produtos"></tbody>
-    </table>
+        <!-- Conteúdo Principal -->
+        <main class="content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h1>Catálogo de Produtos</h1>
+                <button id="btn-novo-produto" style="width: auto; padding: 10px 20px;">+ Cadastrar Produto</button>
+            </div>
 
-    <!-- Importante: usar type="module" -->
-    <script type="module" src="js/views/produtos.js"></script>
+            <!-- Tabela Estilizada -->
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 60px;">Foto</th>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Categoria</th>
+                        <th>Custo</th>
+                        <th>Estoque</th>
+                        <th>Status</th>
+                        <th style="width: 180px;">Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-produtos">
+                    <!-- Conteúdo dinâmico via JS -->
+                </tbody>
+            </table>
+        </main>
+    </div>
+
+    <!-- Modal para Cadastro de Produtos -->
+    <div id="modal-produto" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-titulo">Novo Produto</h3>
+                <button id="btn-fechar-modal" class="btn-close">&times;</button>
+            </div>
+            
+            <form id="form-produto">
+                <div class="form-group">
+                    <label for="nome">Nome do Produto</label>
+                    <input type="text" id="nome" required placeholder="Ex: Bicicleta Aro 29 Mountain Bike">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="categoria">Categoria</label>
+                        <select id="categoria" required>
+                            <option value="">Selecione...</option>
+                            <option value="Bicicletas">Bicicletas</option>
+                            <option value="Peças">Peças</option>
+                            <option value="Acessórios">Acessórios</option>
+                            <option value="Vestuário">Vestuário</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="custo">Custo (R$)</label>
+                        <input type="number" id="custo" step="0.01" min="0" required placeholder="0.00">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="estoque_minimo">Estoque Mínimo</label>
+                    <input type="number" id="estoque_minimo" min="0" required placeholder="5">
+                </div>
+
+                <button type="submit" style="margin-top: 10px;">Salvar Produto</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts da aplicação -->
+    <script type="module" src="./js/views/produtos.js"></script>
 </body>
 </html>

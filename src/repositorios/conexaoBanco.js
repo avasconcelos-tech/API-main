@@ -13,7 +13,11 @@ class ConexaoBanco {
   }
 
   inicializar() {
-    const scriptSql = fs.readFileSync(caminhoScriptSql, "utf8");
+    const scriptSql = fs
+      .readFileSync(caminhoScriptSql, "utf8")
+      .replace(/^CREATE DATABASE IF NOT EXISTS db_bikecity;\s*/m, "")
+      .replace(/^USE db_bikecity;\s*/m, "")
+      .replace(/INT AUTO_INCREMENT PRIMARY KEY/g, "INTEGER PRIMARY KEY");
     this.db.exec(scriptSql);
     this.seedDadosIniciais();
   }
@@ -76,7 +80,7 @@ class ConexaoBanco {
         50,
         null,
         4,
-        3,
+        5,
         "NAO_APLICA",
         1,
       );
@@ -84,7 +88,7 @@ class ConexaoBanco {
 
   resetarBanco() {
     this.db.exec(
-      "DELETE FROM movimentacoes; DELETE FROM alertas; DELETE FROM auditoria; DELETE FROM produtos; DELETE FROM usuarios; DELETE FROM fornecedores; DELETE FROM sqlite_sequence WHERE name IN ('usuarios', 'produtos', 'movimentacoes', 'alertas', 'auditoria', 'fornecedores');",
+      "DELETE FROM movimentacoes; DELETE FROM alertas; DELETE FROM auditoria; DELETE FROM produtos; DELETE FROM usuarios; DELETE FROM fornecedores;",
     );
     this.seedDadosIniciais();
   }
@@ -94,4 +98,4 @@ class ConexaoBanco {
 }
 
 const conexaoInstancia = new ConexaoBanco();
-module.exports = conexaoInstancia.db;
+module.exports = conexaoInstancia;

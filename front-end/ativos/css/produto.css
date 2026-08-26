@@ -1,0 +1,149 @@
+/* ==========================================================================
+   ESTILOS ESPECÍFICOS - TELA DE PRODUTOS
+   ========================================================================== */
+
+/* Cabeçalho da Página de Produtos */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    font-size: 1.8rem;
+    color: #0f172a;
+}
+
+.btn-primary {
+    width: auto;
+    padding: 10px 20px;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+}
+
+/* Modal de Cadastro/Edição de Produtos */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(15, 23, 42, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 550px;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 10px;
+}
+
+.modal-header h3 {
+    color: #0f172a;
+    font-size: 1.25rem;
+}
+
+.btn-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #64748b;
+    cursor: pointer;
+    width: auto;
+    padding: 0;
+}
+
+.btn-close:hover {
+    color: #0f172a;
+    background: none;
+}
+
+/* Form Grid interno do Modal */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* Badges de Estoque na Tabela */
+.badge-status {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.badge-status.normal {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.badge-status.critico {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Ações da Tabela (Upload, Editar, Deletar) */
+.table-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.btn-action-upload {
+    background-color: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    width: auto;
+}
+
+.btn-action-upload:hover {
+    background-color: #e2e8f0;
+}
+
+/* Thumbnails de Imagem do Produto */
+.product-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    object-fit: cover;
+    background-color: #e2e8f0;
+    border: 1px solid #cbd5e1;
+}

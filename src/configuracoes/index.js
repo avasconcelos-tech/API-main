@@ -1,6 +1,8 @@
 require('dotenv').config();
 
 const mysql = require('mysql2/promise');
+const secret = process.env.JWT_SECRET || 'chave-local-desenvolvimento';
+process.env.JWT_SECRET = secret;
 
 const db = mysql.createPool({
   host: process.env.DB_HOST,
@@ -12,5 +14,5 @@ const db = mysql.createPool({
 
 module.exports = {
   db,
-  SECRET: process.env.JWT_SECRET
+  SECRET: secret
 };
