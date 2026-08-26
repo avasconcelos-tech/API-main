@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>BikeCity - Dashboard</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="wrapper">
+        <nav class="sidebar">
+            <h2>BikeCity</h2>
+            <ul>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="produtos.html">Produtos</a></li>
+                <li><a href="estoque.html">Estoque</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <header style="display: flex; justify-content: space-between; align-items: center;">
+                <h1>Painel de Controle</h1>
+                <div>
+                    <span id="nome-usuario" style="margin-right: 15px; font-weight: 600;"></span>
+                    <button id="btn-logout" style="width: auto; padding: 6px 12px; background: #ef4444;">Sair</button>
+                </div>
+            </header>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Total de Produtos</h3>
+                    <p id="total-produtos">-</p>
+                </div>
+                <div class="card">
+                    <h3>Itens em Alerta (Baixo)</h3>
+                    <p id="estoque-critico" style="color: #dc2626;">-</p>
+                </div>
+                <div class="card">
+                    <h3>Valor Total em Estoque</h3>
+                    <p id="valor-estoque">-</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="js/views/dashboard.js"></script>
+</body>
+</html>
