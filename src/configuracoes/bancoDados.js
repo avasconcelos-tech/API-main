@@ -18,11 +18,25 @@ const db = new sqlite3.Database(caminhoBanco, (erro) => {
       return;
     }
 
-    db.run("INSERT OR IGNORE INTO usuarios (id, nome, email, senha_hash, cargo, perfil, ativo, tentativas_falhas, bloqueado_until) VALUES (1, 'Gerente Teste', 'gerente@teste.com', '$2a$10$QYy6qwIhAmxI5.4G8LyPqO1nYh0fDTRzg3LMR9c7iO8Jk/yA7E0ja', 'Gerente', 'GERENTE', 1, 0, NULL)", (erroInsercao) => {
-      if (erroInsercao) {
-        console.error('Erro ao inserir usuário inicial:', erroInsercao.message);
+    db.run(
+      "INSERT INTO usuarios (id, nome, email, senha_hash, cargo, perfil, ativo, tentativas_falhas, bloqueado_until) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET nome = excluded.nome, email = excluded.email, senha_hash = excluded.senha_hash, cargo = excluded.cargo, perfil = excluded.perfil, ativo = excluded.ativo, tentativas_falhas = excluded.tentativas_falhas, bloqueado_until = excluded.bloqueado_until",
+      [
+        1,
+        'Gerente Teste',
+        'gerente@teste.com',
+        '$2a$10$QYy6qwIhAmxI5.4G8LyPqO1nYh0fDTRzg3LMR9c7iO8Jk/yA7E0ja',
+        'Gerente',
+        'GERENTE',
+        1,
+        0,
+        null,
+      ],
+      (erroInsercao) => {
+        if (erroInsercao) {
+          console.error('Erro ao inserir usuário inicial:', erroInsercao.message);
+        }
       }
-    });
+    );
   });
 });
 

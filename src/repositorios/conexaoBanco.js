@@ -23,37 +23,42 @@ class ConexaoBanco {
   }
 
   seedDadosIniciais() {
-    this.db
-      .prepare(
-        "INSERT OR IGNORE INTO usuarios (id, nome, email, senha_hash, cargo, perfil, ativo, tentativas_falhas, bloqueado_until) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-      )
-      .run(
-        1,
-        "Gerente Teste",
-        "gerente@teste.com",
-        bcrypt.hashSync("senha123", 10),
-        "Gerente",
-        "GERENTE",
-        1,
-        0,
-        null,
-      );
+    const usuariosPadrao = [
+      {
+        id: 1,
+        nome: "Gerente Teste",
+        email: "gerente@teste.com",
+        senha_hash: bcrypt.hashSync("senha123", 10),
+        cargo: "Gerente",
+        perfil: "GERENTE",
+      },
+      {
+        id: 2,
+        nome: "Analista Teste",
+        email: "analista@teste.com",
+        senha_hash: bcrypt.hashSync("senha123", 10),
+        cargo: "Analista",
+        perfil: "ANALISTA",
+      },
+    ];
 
-    this.db
-      .prepare(
-        "INSERT OR IGNORE INTO usuarios (id, nome, email, senha_hash, cargo, perfil, ativo, tentativas_falhas, bloqueado_until) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-      )
-      .run(
-        2,
-        "Analista Teste",
-        "analista@teste.com",
-        bcrypt.hashSync("senha123", 10),
-        "Analista",
-        "ANALISTA",
-        1,
-        0,
-        null,
-      );
+    for (const usuario of usuariosPadrao) {
+      this.db
+        .prepare(
+          "INSERT INTO usuarios (id, nome, email, senha_hash, cargo, perfil, ativo, tentativas_falhas, bloqueado_until) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET nome = excluded.nome, email = excluded.email, senha_hash = excluded.senha_hash, cargo = excluded.cargo, perfil = excluded.perfil, ativo = excluded.ativo, tentativas_falhas = excluded.tentativas_falhas, bloqueado_until = excluded.bloqueado_until",
+        )
+        .run(
+          usuario.id,
+          usuario.nome,
+          usuario.email,
+          usuario.senha_hash,
+          usuario.cargo,
+          usuario.perfil,
+          1,
+          0,
+          null,
+        );
+    }
 
     this.db
       .prepare(

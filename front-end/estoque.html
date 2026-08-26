@@ -29,6 +29,25 @@
                     <label for="quantidade">Quantidade de Entrada</label>
                     <input type="number" id="quantidade" min="1" required placeholder="0">
                 </div>
+
+                <div class="form-group rastreio-field" data-categoria="COMPONENTE_ELETRICO" style="display: none;">
+                    <label for="numero-serie">Número de série</label>
+                    <input type="text" id="numero-serie" placeholder="BAT-2026-001">
+                </div>
+                <div class="form-group rastreio-field" data-categoria="COMPONENTE_ELETRICO" style="display: none;">
+                    <label for="data-validade">Data de validade</label>
+                    <input type="date" id="data-validade">
+                </div>
+
+                <div class="form-group rastreio-field" data-categoria="PECA_ESTRUTURAL" style="display: none;">
+                    <label for="numero-serie-peca">Número de série</label>
+                    <input type="text" id="numero-serie-peca" placeholder="SERIE-123">
+                </div>
+                <div class="form-group rastreio-field" data-categoria="PECA_ESTRUTURAL" style="display: none;">
+                    <label for="lote">Lote</label>
+                    <input type="text" id="lote" placeholder="LOTE-001">
+                </div>
+
                 <button type="submit">Lançar Entrada</button>
             </form>
 
